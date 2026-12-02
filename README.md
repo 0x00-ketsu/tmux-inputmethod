@@ -34,6 +34,15 @@ Push `prefix + I(shift+i)`, and the installation will finish.
 set -g @iptmthd:length 6
 ```
 
+### Show the input method in the terminal title (default: off)
+
+```tmux
+set -g @iptmthd:title on
+```
+
+Set the option before loading the plugin. The existing terminal title is preserved and the
+input method is appended. Set the option to `off` and reload the plugin to remove it.
+
 The plugin listens for macOS input source changes and updates the status line without
 changing `status-interval`. It compiles the listener with `swiftc` on first use and caches
 the binary in `~/Library/Caches/tmux-inputmethod`. If the compiler or listener is

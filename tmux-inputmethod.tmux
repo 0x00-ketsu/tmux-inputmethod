@@ -24,3 +24,16 @@ update_tmux_option() {
 
 update_tmux_option "status-right"
 update_tmux_option "status-left"
+update_terminal_title() {
+  local current suffix enabled
+  current="$(get_tmux_option 'set-titles-string')"
+  suffix=" #{?#{!=:${iptmthd},},│ ${iptmthd},}"
+  current="${current%"$suffix"}"
+  enabled="$(get_tmux_option '@iptmthd:title' 'off')"
+  if [[ "$enabled" == 'on' ]]; then
+    current="${current}${suffix}"
+  fi
+  set_tmux_option 'set-titles-string' "$current"
+}
+
+update_terminal_title
