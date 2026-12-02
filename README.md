@@ -34,6 +34,11 @@ Push `prefix + I(shift+i)`, and the installation will finish.
 set -g @iptmthd:length 6
 ```
 
+The plugin listens for macOS input source changes and updates the status line without
+changing `status-interval`. It compiles the listener with `swiftc` on first use and caches
+the binary in `~/Library/Caches/tmux-inputmethod`. If the compiler or listener is
+unavailable, it falls back to polling every five seconds.
+
 ## License
 
 This plugin is licensed under the MIT License.

@@ -2,7 +2,7 @@
 
 CURRENT_DIR="$( cd "$( dirname "${BASH_SOURCE[0]}" )" && pwd )"
 
-iptmthd="#($CURRENT_DIR/scripts/check_inputmethod.sh)"
+iptmthd="#($CURRENT_DIR/scripts/watch_inputmethod.sh)"
 iptmthd_interpolation_string="\#{iptmthd}"
 
 source "${CURRENT_DIR}/scripts/helpers.sh"
