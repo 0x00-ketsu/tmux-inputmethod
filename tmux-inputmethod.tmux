@@ -25,13 +25,45 @@ update_tmux_option() {
 update_tmux_option "status-right"
 update_tmux_option "status-left"
 update_terminal_title() {
-  local current suffix enabled
+  local current previous legacy enabled position separator fragment escaped
   current="$(get_tmux_option 'set-titles-string')"
-  suffix=" #{?#{!=:${iptmthd},},│ ${iptmthd},}"
-  current="${current%"$suffix"}"
+  previous="$(get_tmux_option '@iptmthd:_title-fragment')"
+  if [[ -n "$previous" ]]; then
+    current="${current#"$previous"}"
+    current="${current%"$previous"}"
+  fi
+  # Remove the suffix used by versions before configurable title placement.
+  legacy=" #{?#{!=:${iptmthd},},│ ${iptmthd},}"
+  current="${current%"$legacy"}"
   enabled="$(get_tmux_option '@iptmthd:title' 'off')"
   if [[ "$enabled" == 'on' ]]; then
-    current="${current}${suffix}"
+    position="$(get_tmux_option '@iptmthd:title-position' 'back')"
+    if tmux show-option -gq '@iptmthd:title-separator' | grep -q .; then
+      separator="$(tmux show-option -gqv '@iptmthd:title-separator')"
+    else
+      separator='│'
+    fi
+    escaped="${separator//\#/\#\#}"
+    escaped="${escaped//,/\#,}"
+    escaped="${escaped//\}/\#\}}"
+    if [[ "$position" == 'front' ]]; then
+      if [[ -n "$separator" ]]; then
+        fragment="#{?#{!=:${iptmthd},},${iptmthd} ${escaped} ,}"
+      else
+        fragment="#{?#{!=:${iptmthd},},${iptmthd} ,}"
+      fi
+      current="${fragment}${current}"
+    else
+      if [[ -n "$separator" ]]; then
+        fragment="#{?#{!=:${iptmthd},}, ${escaped} ${iptmthd},}"
+      else
+        fragment="#{?#{!=:${iptmthd},}, ${iptmthd},}"
+      fi
+      current="${current}${fragment}"
+    fi
+    set_tmux_option '@iptmthd:_title-fragment' "$fragment"
+  else
+    tmux set-option -guq '@iptmthd:_title-fragment'
   fi
   set_tmux_option 'set-titles-string' "$current"
 }

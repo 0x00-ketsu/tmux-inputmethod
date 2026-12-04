@@ -43,6 +43,16 @@ set -g @iptmthd:title on
 Set the option before loading the plugin. The existing terminal title is preserved and the
 input method is appended. Set the option to `off` and reload the plugin to remove it.
 
+Control its position and separator with these options:
+
+```tmux
+set -g @iptmthd:title-position front  # front or back (default: back)
+set -g @iptmthd:title-separator '|'   # default: │
+```
+
+The plugin adds spaces around the separator. Set it to an empty string to use a single space.
+Reload the plugin after changing these options. Invalid positions fall back to `back`.
+
 The plugin listens for macOS input source changes and updates the status line without
 changing `status-interval`. It compiles the listener with `swiftc` on first use and caches
 the binary in `~/Library/Caches/tmux-inputmethod`. If the compiler or listener is
